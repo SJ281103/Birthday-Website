@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Bestie! ✨</title>
+    
+    <!-- External Libraries (Fonts, Icons, Animations) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --bg-color: #0f0f13;
+            --text-color: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --primary: #ff9a9e;     /* Soft Pink */
+            --secondary: #fad0c4;   /* Peach */
+            --accent: #a18cd1;      /* Lavender */
+            --font-head: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- Floating Auras Background --- */
+        .aura {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: float 10s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .aura-1 { width: 300px; height: 300px; background: var(--primary); top: -50px; left: -50px; }
+        .aura-2 { width: 400px; height: 400px; background: var(--accent); bottom: 10%; right: -100px; animation-delay: 2s; }
+        .aura-3 { width: 200px; height: 200px; background: var(--secondary); top: 40%; left: 30%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 50px); }
+        }
+
+        /* --- Typography & Global --- */
+        h1, h2, h3 { font-family: var(--font-head); }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 10px; }
+
+        /* --- Music Player --- */
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        #music-btn {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #music-btn:hover { background: rgba(255, 255, 255, 0.2); transform: scale(1.05); }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            padding: 3rem 5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            max-width: 90%;
+        }
+
+        .title {
+            font-size: 4rem;
+            margin: 10px 0;
+            line-height: 1.1;
+        }
+
+        .highlight {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-style: italic;
+        }
+
+        .sub-text { letter-spacing: 3px; text-transform: uppercase; font-size: 0.8rem; opacity: 0.8; }
+        .date { font-weight: 300; margin-bottom: 25px; opacity: 0.7; }
+
+        .cta-btn {
+            padding: 14px 35px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(255, 154, 158, 0.4);
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(255, 154, 158, 0.6); }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0.7;
+            animation: bounce 2s infinite;
+            font-size: 0.8rem;
+        }
+
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-10px);} 60% {transform: translateY(-5px);} }
+
+        /* --- Bento Grid Gallery --- */
+        .gallery-section { padding: 5rem 10%; }
+        .gallery-section h2 { font-size: 2.5rem; margin-bottom: 2rem; text-align: center; }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 280px); /* Adjust height here */
+            gap: 15px;
+        }
+
+        .bento-item {
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid var(--glass-border);
+            background: #000;
+        }
+
+        .bento-item img, .bento-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            opacity: 0.9;
+        }
+
+        .bento-item:hover img, .bento-item:hover video { transform: scale(1.05); opacity: 1; }
+
+        /* Layout classes for Bento */
+        .box-1 { grid-column: span 2; }
+        .box-2 { grid-column: span 1; }
+        .box-3 { 
+            grid-column: span 1; 
+            background: rgba(255,255,255,0.03); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 20px; 
+            text-align: center; 
+            backdrop-filter: blur(10px); 
+        }
+        .quote-box p { font-family: var(--font-head); font-style: italic; font-size: 1.4rem; color: var(--primary); }
+        .box-4 { grid-column: span 1; }
+        .box-5 { grid-column: span 3; }
+
+        /* --- Video Section --- */
+        .video-section {
+            padding: 5rem 10%;
+            background: rgba(0,0,0,0.2);
+            margin-top: 2rem;
+        }
+        .video-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+        }
+        .video-wrapper {
+            flex: 1 1 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid var(--glass-border);
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+        }
+        .video-wrapper iframe { 
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .video-text {
+            flex: 1 1 300px;
+            text-align: left;
+        }
+        .video-text h3 { font-size: 2.5rem; margin-bottom: 10px; color: var(--secondary); }
+        .video-text p { font-size: 1.1rem; opacity: 0.8; line-height: 1.6; }
+
+        /* --- Letter Section --- */
+        .letter-section {
+            padding: 6rem 10%;
+            display: flex;
+            justify-content: center;
+        }
+        .envelope-glass {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 700px;
+            text-align: center;
+            position: relative;
+        }
+        .envelope-glass h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .envelope-glass p { font-size: 1.1rem; line-height: 1.8; color: #ddd; }
+        .signature { margin-top: 30px; font-family: var(--font-head); font-style: italic; font-size: 1.5rem !important; color: var(--primary) !important; }
+
+        /* --- Footer --- */
+        footer { padding: 2rem; text-align: center; opacity: 0.5; font-size: 0.9rem; margin-bottom: 20px; }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 768px) {
+            .title { font-size: 2.5rem; }
+            .glass-card { padding: 2rem; width: 90%; }
+            
+            .bento-grid { display: flex; flex-direction: column; height: auto; }
+            .bento-item { height: 300px; width: 100%; }
+            .box-3 { height: 200px; }
+            
+            .video-container { flex-direction: column; }
+            .video-text { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Player -->
+    <div class="music-player">
+        <button id="music-btn"><i class="fas fa-play"></i> Play Vibe</button>
+        <!-- REPLACE LINK: Put a direct link to an mp3 or a hosted file here -->
+        <audio id="bg-music" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+        </audio>
+    </div>
+
+    <!-- Background Auras -->
+    <div class="aura aura-1"></div>
+    <div class="aura aura-2"></div>
+    <div class="aura aura-3"></div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="glass-card hero-content" data-aos="fade-up">
+            <span class="sub-text">To my partner in crime</span>
+            <!-- REPLACE TEXT: Change Name and Year -->
+            <h1 class="title">Happy Birthday Dr Ji<br> <span class="highlight">Bestie</span></h1>
+            <p class="date">EST. 2025 Edition</p>
+            <button class="cta-btn" onclick="celebrate()">This is Sujay</button>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll for memories</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </header>
+
+    <!-- Bento Grid Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <h2 data-aos="fade-right">The Highlight Reel</h2>
+        
+        <!-- INSTRUCTIONS: Replace the 'src' links below with your local image files (e.g. src="image1.jpg") -->
+        <div class="bento-grid">
+            
+            <!-- Box 1: Wide Image -->
+            <div class="bento-item box-1" data-aos="zoom-in">
+                <img src="C:\Users\sujay\OneDrive\Pictures\Screenshots\Screenshot 2025-10-10 131303.png" alt="Bestie">
+            </div>
+
+            <!-- Box 2: Small Video Clip -->
+            <div class="bento-item box-2" data-aos="zoom-in" data-aos-delay="100">
+                <video autoplay loop muted playsinline>
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-friends-having-fun-at-a-party-41842-large.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <!-- Box 3: Quote -->
+            <div class="bento-item box-3" data-aos="zoom-in" data-aos-delay="200">
+                <div class="quote-box">
+                    <p>"Sisters by heart, partners in crime."</p>
+                </div>
+            </div>
+
+            <!-- Box 4: Small Image -->
+            <div class="bento-item box-4" data-aos="zoom-in" data-aos-delay="300">
+                <img src="C:\Users\sujay\OneDrive\Desktop\RB\classic gp\img 2.jpg" alt="Fun times">
+            </div>
+
+            <!-- Box 5: Wide Bottom Image -->
+            <div class="bento-item box-5" data-aos="zoom-in" data-aos-delay="400">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Aesthetic">
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Video Section -->
+    <section class="video-section">
+        <div class="video-container" data-aos="flip-up">
+            <div class="video-wrapper">
+                <!-- REPLACE: YouTube Embed ID or use your own video file -->
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="video-text">
+                <h3>Our Movie 🎥</h3>
+                <p>From late night calls to random adventures, every second with you is a core memory I'll cherish forever.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Letter Section -->
+    <section class="letter-section">
+        <div class="envelope-glass" data-aos="fade-up">
+            <h2>Dear Bestie...</h2>
+            <p>
+                Another year around the sun, and you just keep shining brighter. 
+                Thank you for being the listener to my rants, the hype-woman to my outfits, 
+                and the sister I got to choose. May this year bring you as much joy as you bring into my life.
+                <br><br>
+                Let's conquer 2025 together! 🥂
+            </p>
+            <p class="signature">With love,<br>Your Name</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Made with ❤️ specifically for you.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+
+        // 1. Initialize Scroll Animations
+        AOS.init({
+            duration: 1200, // Animation speed
+            once: true,     // Only animate once
+        });
+
+        // 2. Music Player Logic
+        const musicBtn = document.getElementById('music-btn');
+        const music = document.getElementById('bg-music');
+        let isPlaying = false;
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.innerHTML = '<i class="fas fa-play"></i> Play Vibe';
+                musicBtn.style.background = 'rgba(255, 255, 255, 0.1)';
+            } else {
+                music.play();
+                musicBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+                musicBtn.style.background = 'rgba(255, 154, 158, 0.4)';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // 3. Confetti Celebration Effect
+        function celebrate() {
+            // Sound effect trigger can go here if needed
+
+            // Center Burst
+            confetti({
+                particleCount: 150,
+                spread: 100,
+                origin: { y: 0.6 },
+                colors: ['#ff9a9e', '#fad0c4', '#a18cd1', '#ffffff']
+            });
+
+            // Side Cannons (Aesthetic Effect)
+            var end = Date.now() + (2 * 1000); // Run for 2 seconds
+            var colors = ['#ff9a9e', '#a18cd1'];
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>
